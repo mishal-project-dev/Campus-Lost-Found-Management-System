@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Item</title>
+
+    <style>
+        body {
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            font-family: Arial;
+            color: white;
+        }
+
+        .form-box {
+            width: 400px;
+            margin: 60px auto;
+            background: white;
+            color: black;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        input, textarea {
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #2a5298;
+            color: white;
+            border: none;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="form-box">
+    <h2>Add {{ type }} Item</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+</body>
+</html>

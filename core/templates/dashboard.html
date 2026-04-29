@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            color: white;
+            background: #0f2027;
+        }
+
+        /* ANIMATED BACKGROUND */
+        .bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(270deg, #141e30, #243b55, #1c1c3c);
+            background-size: 600% 600%;
+            animation: gradientMove 15s ease infinite;
+            z-index: -2;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% }
+            50% { background-position: 100% }
+            100% { background-position: 0% }
+        }
+
+        /* FLOATING GLOW BALLS */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+        }
+
+        .blob1 {
+            width: 300px;
+            height: 300px;
+            background: #ff416c;
+            top: 10%;
+            left: 10%;
+        }
+
+        .blob2 {
+            width: 250px;
+            height: 250px;
+            background: #00c9a7;
+            bottom: 10%;
+            right: 10%;
+        }
+
+        .container {
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        h1 {
+            font-size: 50px;
+            margin-bottom: 60px;
+            letter-spacing: 2px;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 280px);
+            gap: 40px;
+            justify-content: center;
+        }
+
+        /* CARD BUTTON */
+        .card {
+            padding: 40px;
+            border-radius: 25px;
+            backdrop-filter: blur(20px);
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            cursor: pointer;
+            transition: 0.4s;
+            text-decoration: none;
+            color: white;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+        }
+
+        .icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .title {
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        /* COLORS */
+        .lost { box-shadow: inset 0 0 20px #ff4b2b; }
+        .found { box-shadow: inset 0 0 20px #00c9a7; }
+        .view-lost { box-shadow: inset 0 0 20px #6a11cb; }
+        .view-found { box-shadow: inset 0 0 20px #ffd200; }
+
+        /* MOBILE */
+        @media (max-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+
+<div class="container">
+
+    <h1>Campus Lost & Found</h1>
+
+    <div class="grid">
+
+        <a href="/add-lost/" class="card lost">
+            <div class="icon">🔴</div>
+            <div class="title">Add Lost Item</div>
+        </a>
+
+        <a href="/add-found/" class="card found">
+            <div class="icon">🟢</div>
+            <div class="title">Add Found Item</div>
+        </a>
+
+        <a href="/lost-items/" class="card view-lost">
+            <div class="icon">🔍</div>
+            <div class="title">See Lost Items</div>
+        </a>
+
+        <a href="/found-items/" class="card view-found">
+            <div class="icon">📦</div>
+            <div class="title">See Found Items</div>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
